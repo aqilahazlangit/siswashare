@@ -26,45 +26,62 @@ $current = $_SERVER["PHP_SELF"];
             <?php endif; ?>
         </span>
 
-        <!-- Page links -->
-        <ul class="navbar-nav mx-auto">
-            <li class="nav-item">
-                <a class="nav-link <?php if (strpos($current, "/collection_points/") !== false) echo "active"; ?>"
-                   href="<?php echo $base; ?>collection_points/index.php">Collection points</a>
-            </li>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <?php if (isset($_SESSION["user_id"])): ?>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <!-- Page links -->
+            <ul class="navbar-nav mx-auto">
                 <li class="nav-item">
-                    <a class="nav-link <?php if (strpos($current, "/requests/index.php") !== false) echo "active"; ?>"
-                       href="<?php echo $base; ?>requests/index.php">
-                        <?php echo is_admin() ? "All requests" : "My requests"; ?>
-                    </a>
+                    <a class="nav-link <?php if (strpos($current, "/collection_points/") !== false) echo "active"; ?>"
+                       href="<?php echo $base; ?>collection_points/index.php">Collection points</a>
                 </li>
 
-                <?php if (!is_admin()): ?>
+                <li class="nav-item">
+                    <a class="nav-link <?php if (strpos($current, "/items/") !== false) echo "active"; ?>"
+                       href="<?php echo $base; ?>items/index.php">Item listings</a>
+                </li>
+
+                <?php if (isset($_SESSION["user_id"])): ?>
                     <li class="nav-item">
-                        <a class="nav-link <?php if (strpos($current, "/requests/create.php") !== false) echo "active"; ?>"
-                           href="<?php echo $base; ?>requests/create.php">Get an item</a>
+                        <a class="nav-link <?php if (strpos($current, "/requests/index.php") !== false) echo "active"; ?>"
+                           href="<?php echo $base; ?>requests/index.php">
+                            <?php echo is_admin() ? "All requests" : "My requests"; ?>
+                        </a>
+                    </li>
+
+                    <?php if (is_admin()): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php if (strpos($current, "/admin/") !== false) echo "active"; ?>"
+                               href="<?php echo $base; ?>admin/dashboard.php">Dashboard</a>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php if (strpos($current, "/requests/create.php") !== false) echo "active"; ?>"
+                               href="<?php echo $base; ?>requests/create.php">Get an item</a>
+                        </li>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </ul>
+
+            <!-- Account links -->
+            <ul class="navbar-nav">
+                <?php if (isset($_SESSION["user_id"])): ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $base; ?>logout.php">&#8618; Log out</a>
+                    </li>
+                <?php else: ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $base; ?>login.php">Log in</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?php echo $base; ?>register.php">Register</a>
                     </li>
                 <?php endif; ?>
-            <?php endif; ?>
-        </ul>
-
-        <!-- Account links -->
-        <ul class="navbar-nav">
-            <?php if (isset($_SESSION["user_id"])): ?>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo $base; ?>logout.php">&#8618; Log out</a>
-                </li>
-            <?php else: ?>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo $base; ?>login.php">Log in</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo $base; ?>register.php">Register</a>
-                </li>
-            <?php endif; ?>
-        </ul>
+            </ul>
+        </div>
     </div>
 </nav>
 
