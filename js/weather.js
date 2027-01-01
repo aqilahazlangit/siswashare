@@ -16,7 +16,7 @@ if (code >= 61 && code <= 67) { return "Rain"; }
   
 if (code >= 80 && code <= 82) { return "Rain showers"; }
   
-if (code >= 95) { return "⛈️ Thunderstorm"; }
+if (code >= 95) { return "Thunderstorm"; }
   
 return "Forecast";
 }
