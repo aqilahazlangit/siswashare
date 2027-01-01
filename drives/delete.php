@@ -12,12 +12,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"]))
 
     if (mysqli_stmt_execute($stmt))
     {
-        $_SESSION["message"] = "Move-out drive deleted.";
+        $_SESSION["message"] = "Collection event deleted.";
         $_SESSION["message_type"] = "success";
     }
     else
     {
-        $_SESSION["message"] = "Sorry, the drive could not be deleted.";
+        $_SESSION["message"] = "Sorry, the event could not be deleted.";
         $_SESSION["message_type"] = "danger";
     }
 }

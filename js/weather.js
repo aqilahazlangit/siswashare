@@ -89,5 +89,5 @@ document.getElementById(box).innerHTML = text;
 function weatherFailed(box)
 {
   
-document.getElementById(box).innerHTML = "The weather forecast is not available now. The drive details are still correct.";
+document.getElementById(box).innerHTML = "The weather forecast is not available now. The events details are still correct.";
 }

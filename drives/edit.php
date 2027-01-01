@@ -18,7 +18,7 @@ $drive = mysqli_fetch_array(mysqli_stmt_get_result($stmt));
 if (!$drive)
 {
     
-$_SESSION["message"] = "This drive was not found.";
+$_SESSION["message"] = "This event was not found.";
     
 $_SESSION["message_type"] = "danger";
     
@@ -67,7 +67,7 @@ if (mysqli_stmt_execute($stmt))
         
 {
             
-$_SESSION["message"] = "Move-out drive updated.";
+$_SESSION["message"] = "Collection event updated.";
             
 $_SESSION["message_type"] = "success";
             
@@ -77,16 +77,16 @@ exit;
         
 }
         
-$errors[] = "Sorry, the drive could not be saved.";
+$errors[] = "Sorry, the event could not be saved.";
     
 }
 }
 $points = mysqli_query($conn, "SELECT * FROM collection_points ORDER BY name");
 $base = "../";
-$page_title = "Edit move-out drive";
+$page_title = "Edit collection event";
 require "../includes/header.php";
 ?>
-<h1 class="h3">Edit move-out drive</h1>
+<h1 class="h3">Edit collection event</h1>
 <?php
 foreach ($errors as $error)
 {

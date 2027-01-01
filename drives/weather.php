@@ -14,7 +14,7 @@ if ($drive["drive_date"] < $today)
     
 {
         
-echo "<p class='small text-muted mb-2'>This drive has finished.</p>";
+echo "<p class='small text-muted mb-2'>This event has finished.</p>";
     
 }
     

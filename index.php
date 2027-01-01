@@ -31,7 +31,7 @@ so less is thrown away at move-out time.</p>
   
 <p class="mb-0">
     
-<a class="btn btn-success" href="drives/index.php">See move-out drives</a>
+<a class="btn btn-success" href="drives/index.php">See collection events</a>
     
 <a class="btn btn-outline-success" href="items/index.php">Browse items</a>
   
@@ -60,9 +60,9 @@ so less is thrown away at move-out time.</p>
       
 <h3 class="h5">2. Bring your items</h3>
       
-<p>Join a move-out drive and check the weather before you go.</p>
+<p>Join a collection event and check the weather before you go.</p>
       
-<a href="drives/index.php">Move-out drives</a>
+<a href="drives/index.php">Collection events</a>
     
 </div>
   
@@ -82,13 +82,13 @@ so less is thrown away at move-out time.</p>
   
 </div>
 </div>
-<h2 class="h4">Next move-out drives</h2>
+<h2 class="h4">Next collection events</h2>
 <script src="js/weather.js"></script>
 <?php
 if (mysqli_num_rows($rs) == 0)
 {
     
-echo "<div class='alert alert-info'>There are no upcoming drives yet.</div>";
+echo "<div class='alert alert-info'>There are no upcoming events yet.</div>";
 }
 echo "<div class='row'>";
 while ($row = mysqli_fetch_array($rs))

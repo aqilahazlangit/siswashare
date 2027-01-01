@@ -40,7 +40,7 @@ $current = $_SERVER["PHP_SELF"];
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php if (strpos($current, "/drives/") !== false) echo "active"; ?>"
-                       href="<?php echo $base; ?>drives/index.php">Move-out drives</a>
+                       href="<?php echo $base; ?>drives/index.php">Collection events</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php if (strpos($current, "/collection_points/") !== false) echo "active"; ?>"

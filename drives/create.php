@@ -40,7 +40,7 @@ if (mysqli_stmt_execute($stmt))
         
 {
             
-$_SESSION["message"] = "Move-out drive added.";
+$_SESSION["message"] = "Collection event added.";
             
 $_SESSION["message_type"] = "success";
             
@@ -50,16 +50,16 @@ exit;
         
 }
         
-$errors[] = "Sorry, the drive could not be saved.";
+$errors[] = "Sorry, the event could not be saved.";
     
 }
 }
 $points = mysqli_query($conn, "SELECT * FROM collection_points WHERE status = 'open'");
 $base = "../";
-$page_title = "Add move-out drive";
+$page_title = "Add collection event";
 require "../includes/header.php";
 ?>
-<h1 class="h3">Add move-out drive</h1>
+<h1 class="h3">Add collection event</h1>
 <?php
 foreach ($errors as $error)
 {

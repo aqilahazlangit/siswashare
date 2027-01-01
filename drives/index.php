@@ -32,16 +32,16 @@ mysqli_stmt_bind_param($stmt, "sss", $like_keyword, $like_keyword, $like_campus)
 mysqli_stmt_execute($stmt);
 $rs = mysqli_stmt_get_result($stmt);
 $base = "../";
-$page_title = "Move-out drives";
+$page_title = "Collection events";
 require "../includes/header.php";
 ?>
-<h1 class="h3">Move-out drives</h1>
+<h1 class="h3">Collection events</h1>
 <script src="../js/weather.js"></script>
 <?php
 if (is_admin())
 {
     
-echo "<p><a class='btn btn-success' href='create.php'>Add drive</a></p>";
+echo "<p><a class='btn btn-success' href='create.php'>Add event</a></p>";
 }
 ?>
 <form method="get" class="row mb-3">
@@ -78,7 +78,7 @@ echo "<p><a class='btn btn-success' href='create.php'>Add drive</a></p>";
 if (mysqli_num_rows($rs) == 0)
 {
     
-echo "<div class='alert alert-info'>No drives found.</div>";
+echo "<div class='alert alert-info'>No events found.</div>";
 }
 while ($row = mysqli_fetch_array($rs))
 {
@@ -99,7 +99,7 @@ if (is_admin())
     
 {
         
-echo "<form method='post' action='delete.php' onsubmit=\"return confirm('Delete this drive?');\">";
+echo "<form method='post' action='delete.php' onsubmit=\"return confirm('Delete this event?');\">";
         
 echo "<a class='btn btn-outline-success btn-sm' href='edit.php?id=" . $row["id"] . "'>Edit</a> ";
         
