@@ -47,3 +47,17 @@ $errors[] = "Description must be 5 to 500 characters.";
     
 return $errors;
 }
+//is there another event at the same place on the same date?
+function is_duplicate($conn, $point, $date, $id)
+{
+    
+$stmt = mysqli_prepare($conn, "SELECT id FROM move_out_drives WHERE collection_point_id = ? AND drive_date = ? AND id <> ?");
+    
+mysqli_stmt_bind_param($stmt, "isi", $point, $date, $id);
+    
+mysqli_stmt_execute($stmt);
+    
+$rs = mysqli_stmt_get_result($stmt);
+    
+return mysqli_num_rows($rs) > 0;
+}
